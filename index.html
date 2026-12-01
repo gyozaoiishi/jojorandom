@@ -1,0 +1,235 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOJO RANDOM</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: #f4e9f5;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .gogogo {
+            display: flex;
+            gap: 9px;
+            margin-bottom: 25px;
+            color: #783b89;
+            font-size: 44px;
+            font-weight: 900;
+            transform: rotate(-9deg);
+        }
+
+        .gogogo span {
+            display: inline-block;
+            animation: menacing 1.6s infinite;
+        }
+
+        .gogogo span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .gogogo span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        .gogogo span:nth-child(4) {
+            animation-delay: 0.6s;
+        }
+
+        .main {
+            font-size: 24px;
+            font-weight: bold;
+            color: #48234f;
+            font-family: serif;
+        }
+
+        .sub {
+            margin-top: 16px;
+            font-family: sans-serif;
+            font-size: 12px;
+            color: #93729c;
+            letter-spacing: 2px;
+            animation: fade 2s infinite;
+        }
+
+        @keyframes menacing {
+            0%, 100% {
+                transform: translateY(0);
+                opacity: 0.4;
+            }
+
+            50% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fade {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gogogo">
+        <span>ゴ</span>
+        <span>ゴ</span>
+        <span>ゴ</span>
+        <span>ゴ</span>
+    </div>
+
+    <div class="main">
+        인력(引力)을 믿나?
+    </div>
+
+    <div class="sub">
+        운명의 상대를 찾는 중...
+    </div>
+
+<script>
+
+const characters = [
+
+    // 1부 - 팬텀 블러드
+
+    "죠나단 죠스타", "디오 브란도",
+    "윌 A. 체펠리", "로버트 E.O. 스피드왜건",
+    "에리나 펜들턴", "죠지 죠스타 1세",
+    "다리오 브란도", "대니(죠죠의 기묘한 모험)",
+    "톤페티", "다이어", "스트레이초",
+    "왕 첸", "브루포드", "타커스",
+    "잭 더 리퍼(죠죠의 기묘한 모험)",
+    "괴인 두비", "아담스",
+    "페이지, 존스, 플랜트, 본햄",
+    "포코", "포코의 누나",
+    "문신과 동양인",
+
+    // 2부 - 전투조류
+
+    "죠셉 죠스타", "시저 안토니오 체펠리",
+    "리사리사", "루돌 폰 슈트로하임",
+    "카즈", "에시디시", "와무우",
+    "산타나(죠죠의 기묘한 모험)",
+    "스모키 브라운", "수지Q",
+    "죠지 죠스타 2세",
+    "로긴즈 & 메시나",
+    "도노반(죠죠의 기묘한 모험)",
+    "마르크(죠죠의 기묘한 모험)",
+    "와이어드 벡", "마리오 체펠리",
+
+    // 3부 - 스타더스트 크루세이더즈
+
+    "쿠죠 죠타로",
+    "죠셉 죠스타/스타더스트 크루세이더즈",
+    "카쿄인 노리아키", "무함마드 압둘",
+    "장 피에르 폴나레프",
+    "이기(죠죠의 기묘한 모험)",
+    "DIO",
+    "그레이 플라이", "캡틴 테닐",
+    "포에버(죠죠의 기묘한 모험)",
+    "저주의 데보", "러버 소울",
+    "J. 가일", "홀 호스", "네나",
+    "ZZ(죠죠의 기묘한 모험)",
+    "엔야 가일", "스틸리 댄",
+    "아라비아 팟초", "마니쉬 보이",
+    "카메오(죠죠의 기묘한 모험)",
+    "미들러", "은두르",
+    "오잉고", "보잉고",
+    "캐러밴 세라이", "머라이어",
+    "알레시", "다니엘 J. 다비",
+    "테렌스 T. 다비", "펫 숍",
+    "바닐라 아이스(죠죠의 기묘한 모험)",
+    "케니 G(죠죠의 기묘한 모험)",
+    "쿠죠 홀리", "로제스",
+    "머라이 앤", "말레나",
+    "셰리 폴나레프", "차카",
+    "칸(죠죠의 기묘한 모험)",
+    "윌슨 필립스", "얼치기",
+
+    // 4부 - 다이아몬드는 부서지지 않는다
+
+    "히가시카타 죠스케",
+    "쿠죠 죠타로/다이아몬드는 부서지지 않는다",
+    "죠셉 죠스타/다이아몬드는 부서지지 않는다",
+    "니지무라 오쿠야스", "히로세 코이치",
+    "키시베 로한", "키라 요시카게",
+    "야마기시 유카코", "니지무라 케이초",
+    "얀구 시게키요", "토니오 트루사르디",
+    "스기모토 레이미", "카와지리 하야토",
+    "카와지리 시노부", "카와지리 코사쿠",
+    "오토이시 아키라", "하자마다 토시카즈",
+    "코바야시 타마미", "츠지 아야",
+    "누 미키타카조 은시", "훈가미 유야",
+    "키라 요시히로", "미야모토 테루노스케",
+    "카타기리 안쥬로", "오오야나기 켄",
+    "카네다이치 토요히로", "키노토 마사조",
+    "히가시카타 토모코", "히가시카타 료헤이",
+    "시즈카 죠스타", "오쿠야스의 아버지",
+    "쥐(죠죠의 기묘한 모험)",
+
+    // 5부 - 황금의 바람
+
+    "죠르노 죠바나", "브루노 부차라티",
+    "레오네 아바키오", "귀도 미스타",
+    "나란차 길가", "판나코타 푸고",
+    "트리시 우나", "디아볼로",
+    "비네거 도피오", "리조토 네로",
+    "프로슈토", "페시", "멜로네",
+    "기아초", "일루조", "포르마조",
+    "소르베 & 젤라토",
+    "초콜라타", "세코", "카르네",
+    "스쿠알로", "티치아노",
+    "살레", "마리오 주케로",
+    "폴포", "페리콜로", "눈물의 루카",
+    "장 피에르 폴나레프/황금의 바람",
+    "코코 잠보", "도나텔라 우나",
+    "스콜리피", "이름 모를 갱",
+
+    // 6부 - 스톤 오션
+
+    "쿠죠 죠린", "에르메스 코스텔로",
+    "푸 파이터즈", "웨더 리포트",
+    "나르시소 안나수이", "엠포리오 아르니뇨",
+    "엔리코 푸치",
+    "쿠죠 죠타로/스톤 오션",
+    "게스", "존갈리 A",
+    "선더 맥퀸", "밀라숀",
+    "랭 랭글러", "스포츠 맥스",
+    "비비아노 웨스트우드", "켄조",
+    "D&G", "구초", "미우미우",
+    "웅가로", "리키엘", "도나텔로 베르사스",
+    "녹색 아기", "뮤차 뮬러",
+    "소니 리킬", "로코 바 로코",
+    "로메오 지소", "죠린의 어머니",
+    "글로리아 코스텔로", "페를라 푸치"
+
+];
+
+const pages = [...new Set(characters)];
+
+const randomPage =
+    pages[Math.floor(Math.random() * pages.length)];
+
+setTimeout(() => {
+    location.replace(
+        "https://namu.wiki/Go?q=" +
+        encodeURIComponent(randomPage)
+    );
+}, 2500);
+
+</script>
+</body>
+</html>
