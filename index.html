@@ -1,247 +1,208 @@
-
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JOJO RANDOM</title>
-    <style>
-        body {
-            margin: 0;
-            min-height: 100vh;
-            min-height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: #f4e9f5;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        .gogogo {
-            display: flex;
-            gap: 9px;
-            margin-bottom: 25px;
-            color: #783b89;
-            font-size: 44px;
-            font-weight: 900;
-            transform: rotate(-9deg);
-        }
-
-        .gogogo span {
-            display: inline-block;
-            animation: menacing 1.6s infinite;
-        }
-
-        .gogogo span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .gogogo span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        .gogogo span:nth-child(4) {
-            animation-delay: 0.6s;
-        }
-
-        .main {
-            font-size: 24px;
-            font-weight: bold;
-            color: #48234f;
-            font-family: serif;
-        }
-
-        .sub {
-            margin-top: 16px;
-            font-family: sans-serif;
-            font-size: 12px;
-            color: #93729c;
-            letter-spacing: 2px;
-            animation: fade 2s infinite;
-        }
-
-        @keyframes menacing {
-            0%, 100% {
-                transform: translateY(0);
-                opacity: 0.4;
-            }
-
-            50% {
-                transform: translateY(-6px);
-                opacity: 1;
-            }
-        }
-
-        @keyframes fade {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 1; }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="gogogo">
-        <span>ゴ</span>
-        <span>ゴ</span>
-        <span>ゴ</span>
-        <span>ゴ</span>
-    </div>
-
-    <div class="main">
-        인력(引力)을 믿나?
-    </div>
-
-    <div class="sub">
-        운명의 상대를 찾는 중...
-    </div>
-
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>JOJO RANDOM</title>
+<style>
+body { margin:0; min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; justify-content:center; align-items:center; background:#f4e9f5; text-align:center; overflow:hidden; }
+.gogogo { display:flex; gap:9px; margin-bottom:25px; color:#783b89; font-size:44px; font-weight:900; transform:rotate(-9deg); }
+.gogogo span { display:inline-block; animation:menacing 1.6s infinite; }
+.gogogo span:nth-child(2) { animation-delay:.2s; }
+.gogogo span:nth-child(3) { animation-delay:.4s; }
+.gogogo span:nth-child(4) { animation-delay:.6s; }
+.main { font-size:24px; font-weight:bold; color:#48234f; font-family:serif; }
+.sub { margin-top:16px; font-family:sans-serif; font-size:12px; color:#93729c; letter-spacing:2px; animation:fade 2s infinite; }
+@keyframes menacing { 0%,100% { transform:translateY(0); opacity:.4; } 50% { transform:translateY(-6px); opacity:1; } }
+@keyframes fade { 0%,100% { opacity:.4; } 50% { opacity:1; } }
+</style></head><body>
+<div class="gogogo"><span>ゴ</span><span>ゴ</span><span>ゴ</span><span>ゴ</span></div>
+<div class="main">인력(引力)을 믿나?</div><div class="sub">운명의 상대를 찾는 중...</div>
 <script>
-
-const characters = [
-
-    // 1부 - 팬텀 블러드
-
-    "죠나단 죠스타", "디오 브란도",
-    "윌 A. 체펠리", "로버트 E.O. 스피드왜건",
-    "톰페티", "다이어(죠죠의 기묘한 모험)", "스트레이초",
-    "왕 첸", "브루포드", "타커스",
-    "잭 더 리퍼(죠죠의 기묘한 모험)",
-    "페이지, 존스, 플랜트, 본햄",
-    "아담스(죠죠의 기묘한 모험)", "괴인 두비", "경찰 좀비",
-    "죠지 죠스타 1세", "에리나 펜들턴",
-    "대니(죠죠의 기묘한 모험)",
-    "다리오 브란도", "포코(죠죠의 기묘한 모험)",
-    "포코의 누나", "문신과 동양인",
-    "부랑자(죠죠의 기묘한 모험)",
-    "경찰서장(죠죠의 기묘한 모험)",
-    "스틱스 신부", "윌 A. 체펠리의 아버지",
-
-    // 2부 - 전투조류
-
-    "죠셉 죠스타", "시저 안토니오 체펠리",
-    "리사리사", "로긴즈 & 메시나",
-    "루돌 폰 슈트로하임",
-    "도노반(죠죠의 기묘한 모험)",
-    "마르크(죠죠의 기묘한 모험)",
-    "카즈(죠죠의 기묘한 모험)", "에시디시", "와무우",
-    "산타나(죠죠의 기묘한 모험)",
-    "스모키 브라운", "수지Q(죠죠의 기묘한 모험)",
-    "죠지 죠스타 2세", "와이어드 벡",
-    "마리오 체펠리", "영국 공군 사령관",
-
-    // 3부 - 스타더스트 크루세이더즈
-
-    "쿠죠 죠타로",
-    "죠셉 죠스타/스타더스트 크루세이더즈",
-    "무함마드 압둘", "카쿄인 노리아키",
-    "장 피에르 폴나레프",
-    "이기(죠죠의 기묘한 모험)",
-    "DIO",
-    "케니 G(죠죠의 기묘한 모험)",
-    "바닐라 아이스(죠죠의 기묘한 모험)",
-    "얼치기", "그레이 플라이", "캡틴 테닐",
-    "포에버(죠죠의 기묘한 모험)",
-    "저주의 데보", "러버 소울(죠죠의 기묘한 모험)",
-    "J. 가일", "홀 호스",
-    "네나(죠죠의 기묘한 모험)",
-    "ZZ(죠죠의 기묘한 모험)",
-    "엔야 가일", "스틸리 댄(죠죠의 기묘한 모험)",
-    "아라비아 팟초", "마니쉬 보이",
-    "카메오(죠죠의 기묘한 모험)",
-    "미들러", "은두르",
-    "오잉고", "보잉고",
-    "캐러밴 세라이", "머라이어",
-    "알레시", "다니엘 J. 다비",
-    "테렌스 T. 다비", "펫 숍(죠죠의 기묘한 모험)",
-    "쿠죠 홀리", "머라이 앤",
-    "로제스", "셰리 폴나레프",
-    "말레나", "차카(죠죠의 기묘한 모험)",
-    "칸(죠죠의 기묘한 모험)",
-    "윌슨 필립스",
-
-    // 4부 - 다이아몬드는 부서지지 않는다
-
-    "히가시카타 죠스케",
-    "쿠죠 죠타로/다이아몬드는 부서지지 않는다",
-    "죠셉 죠스타/다이아몬드는 부서지지 않는다",
-    "니지무라 오쿠야스", "히로세 코이치",
-    "키시베 로한", "히가시카타 토모코",
-    "히가시카타 료헤이", "니지무라 케이초",
-    "오쿠야스의 아버지", "코바야시 타마미",
-    "하자마다 토시카즈", "야마기시 유카코",
-    "토니오 트루사르디", "시즈카 죠스타",
-    "스기모토 레이미", "얀구 시게키요",
-    "츠지 아야", "카와지리 코사쿠",
-    "카와지리 시노부", "카와지리 하야토",
-    "훈가미 유야", "키노토 마사조",
-    "키라 요시카게", "키라 요시히로",
-    "카타기리 안쥬로", "오토이시 아키라",
-    "오오야나기 켄", "카네다이치 토요히로",
-    "미야모토 테루노스케",
-    "쥐(죠죠의 기묘한 모험)",
-    "누 미키타카조 은시",
-    "이름 모를 사나이",
-
-    // 5부 - 황금의 바람
-
-    "죠르노 죠바나", "브루노 부차라티",
-    "레오네 아바키오", "귀도 미스타",
-    "나란차 길가", "판나코타 푸고",
-    "트리시 우나",
-    "장 피에르 폴나레프/황금의 바람",
-    "코코 잠보", "디아볼로",
-    "비네거 도피오", "폴포", "페리콜로",
-    "스쿠알로(죠죠의 기묘한 모험)",
-    "티치아노(죠죠의 기묘한 모험)",
-    "카르네", "초콜라타",
-    "세코(죠죠의 기묘한 모험)",
-    "리조토 네로", "포르마조", "일루조",
-    "프로슈토(죠죠의 기묘한 모험)",
-    "페시", "멜로네", "기아초",
-    "소르베 & 젤라토",
-    "루카(죠죠의 기묘한 모험)",
-    "마리오 주케로", "살레(죠죠의 기묘한 모험)",
-    "이름 모를 갱", "도나텔라 우나",
-    "이름 모를 경관", "스콜리피",
-
-    // 6부 - 스톤 오션
-
-    "쿠죠 죠린", "에르메스 코스텔로",
-    "푸 파이터즈(죠죠의 기묘한 모험)",
-    "웨더 리포트(죠죠의 기묘한 모험)",
-    "나르시소 안나수이", "엠포리오 아르니뇨",
-    "엔리코 푸치",
-    "쿠죠 죠타로/스톤 오션",
-    "게스(죠죠의 기묘한 모험)", "존갈리 A",
-    "선더 맥퀸", "밀라숀",
-    "랭 랭글러", "스포츠 맥스",
-    "구초", "켄조(죠죠의 기묘한 모험)", "D&G",
-    "웅가로", "리키엘", "도나텔로 베르사스",
-    "녹색 아기", "비비아노 웨스트우드",
-    "뮤차 뮬러", "소니 리킬",
-    "로코 바 로코", "로메오 지소",
-    "죠린의 어머니",
-    "글로리아 코스텔로", "페를라 푸치",
-    "미우미우"
-
+const pages = [
+    // 1부
+    "https://namu.wiki/w/%EC%A3%A0%EB%82%98%EB%8B%A8%20%EC%A3%A0%EC%8A%A4%ED%83%80",
+    "https://namu.wiki/w/%EC%9C%8C%20A.%20%EC%B2%B4%ED%8E%A0%EB%A6%AC",
+    "https://namu.wiki/w/%EB%A1%9C%EB%B2%84%ED%8A%B8%20E.O.%20%EC%8A%A4%ED%94%BC%EB%93%9C%EC%99%9C%EA%B1%B4",
+    "https://namu.wiki/w/%ED%86%B0%ED%8E%98%ED%8B%B0",
+    "https://namu.wiki/w/%EB%8B%A4%EC%9D%B4%EC%96%B4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%8A%A4%ED%8A%B8%EB%A0%88%EC%9D%B4%EC%B4%88",
+    "https://namu.wiki/w/%EB%94%94%EC%98%A4%20%EB%B8%8C%EB%9E%80%EB%8F%84",
+    "https://namu.wiki/w/%EC%99%95%20%EC%B2%B8",
+    "https://namu.wiki/w/%EB%B8%8C%EB%A3%A8%ED%8F%AC%EB%93%9C",
+    "https://namu.wiki/w/%ED%83%80%EC%BB%A4%EC%8A%A4",
+    "https://namu.wiki/w/%EC%9E%AD%20%EB%8D%94%20%EB%A6%AC%ED%8D%BC(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%ED%8E%98%EC%9D%B4%EC%A7%80%2C%20%EC%A1%B4%EC%8A%A4%2C%20%ED%94%8C%EB%9E%9C%ED%8A%B8%2C%20%EB%B3%B8%ED%96%84",
+    "https://namu.wiki/w/%EC%95%84%EB%8B%B4%EC%8A%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EA%B4%B4%EC%9D%B8%20%EB%91%90%EB%B9%84",
+    "https://namu.wiki/w/%EA%B2%BD%EC%B0%B0%20%EC%A2%80%EB%B9%84",
+    "https://namu.wiki/w/%EC%A3%A0%EC%A7%80%20%EC%A3%A0%EC%8A%A4%ED%83%80%201%EC%84%B8",
+    "https://namu.wiki/w/%EC%97%90%EB%A6%AC%EB%82%98%20%ED%8E%9C%EB%93%A4%ED%84%B4#s-2.1",
+    "https://namu.wiki/w/%EB%8C%80%EB%8B%88(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%8B%A4%EB%A6%AC%EC%98%A4%20%EB%B8%8C%EB%9E%80%EB%8F%84",
+    "https://namu.wiki/w/%ED%8F%AC%EC%BD%94(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%B6%80%EB%9E%91%EC%9E%90(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%ED%8F%AC%EC%BD%94%EC%9D%98%20%EB%88%84%EB%82%98",
+    "https://namu.wiki/w/%EB%AC%B8%EC%8B%A0%EA%B3%BC%20%EB%8F%99%EC%96%91%EC%9D%B8",
+    "https://namu.wiki/w/%EA%B2%BD%EC%B0%B0%EC%84%9C%EC%9E%A5(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%8A%A4%ED%8B%B1%EC%8A%A4%20%EC%8B%A0%EB%B6%80",
+    "https://namu.wiki/w/%EC%9C%8C%20A.%20%EC%B2%B4%ED%8E%A0%EB%A6%AC%EC%9D%98%20%EC%95%84%EB%B2%84%EC%A7%80",
+    // 2부
+    "https://namu.wiki/w/%EC%A3%A0%EC%85%89%20%EC%A3%A0%EC%8A%A4%ED%83%80",
+    "https://namu.wiki/w/%EC%8B%9C%EC%A0%80%20%EC%95%88%ED%86%A0%EB%8B%88%EC%98%A4%20%EC%B2%B4%ED%8E%A0%EB%A6%AC",
+    "https://namu.wiki/w/%EB%A6%AC%EC%82%AC%EB%A6%AC%EC%82%AC",
+    "https://namu.wiki/w/%EB%A1%9C%EA%B8%B4%EC%A6%88%20%26%20%EB%A9%94%EC%8B%9C%EB%82%98",
+    "https://namu.wiki/w/%EB%A3%A8%EB%8F%8C%20%ED%8F%B0%20%EC%8A%88%ED%8A%B8%EB%A1%9C%ED%95%98%EC%9E%84",
+    "https://namu.wiki/w/%EB%8F%84%EB%85%B8%EB%B0%98(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%A7%88%EB%A5%B4%ED%81%AC(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%B9%B4%EC%A6%88(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%97%90%EC%8B%9C%EB%94%94%EC%8B%9C",
+    "https://namu.wiki/w/%EC%99%80%EB%AC%B4%EC%9A%B0",
+    "https://namu.wiki/w/%EC%82%B0%ED%83%80%EB%82%98(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%8A%A4%EB%AA%A8%ED%82%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%88%98%EC%A7%80Q(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%A3%A0%EC%A7%80%20%EC%A3%A0%EC%8A%A4%ED%83%80%202%EC%84%B8",
+    "https://namu.wiki/w/%EC%99%80%EC%9D%B4%EC%96%B4%EB%93%9C%20%EB%B2%A1",
+    "https://namu.wiki/w/%EB%A7%88%EB%A6%AC%EC%98%A4%20%EC%B2%B4%ED%8E%A0%EB%A6%AC",
+    "https://namu.wiki/w/%EC%98%81%EA%B5%AD%20%EA%B3%B5%EA%B5%B0%20%EC%82%AC%EB%A0%B9%EA%B4%80",
+    // 3부
+    "https://namu.wiki/w/%EC%BF%A0%EC%A3%A0%20%EC%A3%A0%ED%83%80%EB%A1%9C",
+    "https://namu.wiki/w/%EC%A3%A0%EC%85%89%20%EC%A3%A0%EC%8A%A4%ED%83%80/%EC%8A%A4%ED%83%80%EB%8D%94%EC%8A%A4%ED%8A%B8%20%ED%81%AC%EB%A3%A8%EC%84%B8%EC%9D%B4%EB%8D%94%EC%A6%88",
+    "https://namu.wiki/w/%EB%AC%B4%ED%95%A8%EB%A7%88%EB%93%9C%20%EC%95%95%EB%91%98",
+    "https://namu.wiki/w/%EC%B9%B4%EC%BF%84%EC%9D%B8%20%EB%85%B8%EB%A6%AC%EC%95%84%ED%82%A4",
+    "https://namu.wiki/w/%EC%9E%A5%20%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%8F%B4%EB%82%98%EB%A0%88%ED%94%84",
+    "https://namu.wiki/w/%EC%9D%B4%EA%B8%B0(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/DIO",
+    "https://namu.wiki/w/%EC%BC%80%EB%8B%88%20G",
+    "https://namu.wiki/w/%EB%B0%94%EB%8B%90%EB%9D%BC%20%EC%95%84%EC%9D%B4%EC%8A%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%96%BC%EC%B9%98%EA%B8%B0",
+    "https://namu.wiki/w/%EA%B7%B8%EB%A0%88%EC%9D%B4%20%ED%94%8C%EB%9D%BC%EC%9D%B4",
+    "https://namu.wiki/w/%EC%BA%A1%ED%8B%B4%20%ED%85%8C%EB%8B%90",
+    "https://namu.wiki/w/%ED%8F%AC%EC%97%90%EB%B2%84(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%A0%80%EC%A3%BC%EC%9D%98%20%EB%8D%B0%EB%B3%B4",
+    "https://namu.wiki/w/%EB%9F%AC%EB%B2%84%20%EC%86%8C%EC%9A%B8(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/J.%20%EA%B0%80%EC%9D%BC",
+    "https://namu.wiki/w/%ED%99%80%20%ED%98%B8%EC%8A%A4",
+    "https://namu.wiki/w/%EB%84%A4%EB%82%98",
+    "https://namu.wiki/w/ZZ(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%97%94%EC%95%BC%20%EA%B0%80%EC%9D%BC",
+    "https://namu.wiki/w/%EC%8A%A4%ED%8B%B8%EB%A6%AC%20%EB%8C%84(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%95%84%EB%9D%BC%EB%B9%84%EC%95%84%20%ED%8C%9F%EC%B4%88",
+    "https://namu.wiki/w/%EB%A7%88%EB%8B%88%EC%89%AC%20%EB%B3%B4%EC%9D%B4",
+    "https://namu.wiki/w/%EC%B9%B4%EB%A9%94%EC%98%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%AF%B8%EB%93%A4%EB%9F%AC",
+    "https://namu.wiki/w/%EC%9D%80%EB%91%90%EB%A5%B4",
+    "https://namu.wiki/w/%EC%98%A4%EC%9E%89%EA%B3%A0",
+    "https://namu.wiki/w/%EB%B3%B4%EC%9E%89%EA%B3%A0",
+    "https://namu.wiki/w/%EC%BA%90%EB%9F%AC%EB%B0%B4%20%EC%84%B8%EB%9D%BC%EC%9D%B4",
+    "https://namu.wiki/w/%EB%A8%B8%EB%9D%BC%EC%9D%B4%EC%96%B4",
+    "https://namu.wiki/w/%EC%95%8C%EB%A0%88%EC%8B%9C",
+    "https://namu.wiki/w/%EB%8B%A4%EB%8B%88%EC%97%98%20J.%20%EB%8B%A4%EB%B9%84",
+    "https://namu.wiki/w/%ED%8E%AB%20%EC%88%8D(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%ED%85%8C%EB%A0%8C%EC%8A%A4%20T.%20%EB%8B%A4%EB%B9%84",
+    "https://namu.wiki/w/%EC%BF%A0%EC%A3%A0%20%ED%99%80%EB%A6%AC",
+    "https://namu.wiki/w/%EB%A8%B8%EB%9D%BC%EC%9D%B4%20%EC%95%A4",
+    "https://namu.wiki/w/%EB%A1%9C%EC%A0%9C%EC%8A%A4",
+    "https://namu.wiki/w/%EC%85%B0%EB%A6%AC%20%ED%8F%B4%EB%82%98%EB%A0%88%ED%94%84",
+    "https://namu.wiki/w/%EB%A7%90%EB%A0%88%EB%82%98(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%B0%A8%EC%B9%B4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%B9%B8(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%9C%8C%EC%8A%A8%20%ED%95%84%EB%A6%BD%EC%8A%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    // 4부
+    "https://namu.wiki/w/%ED%9E%88%EA%B0%80%EC%8B%9C%EC%B9%B4%ED%83%80%20%EC%A3%A0%EC%8A%A4%EC%BC%80",
+    "https://namu.wiki/w/%EC%BF%A0%EC%A3%A0%20%EC%A3%A0%ED%83%80%EB%A1%9C/%EB%8B%A4%EC%9D%B4%EC%95%84%EB%AA%AC%EB%93%9C%EB%8A%94%20%EB%B6%80%EC%84%9C%EC%A7%80%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4",
+    "https://namu.wiki/w/%EB%8B%88%EC%A7%80%EB%AC%B4%EB%9D%BC%20%EC%98%A4%EC%BF%A0%EC%95%BC%EC%8A%A4",
+    "https://namu.wiki/w/%ED%9E%88%EB%A1%9C%EC%84%B8%20%EC%BD%94%EC%9D%B4%EC%B9%98",
+    "https://namu.wiki/w/%EC%A3%A0%EC%85%89%20%EC%A3%A0%EC%8A%A4%ED%83%80/%EB%8B%A4%EC%9D%B4%EC%95%84%EB%AA%AC%EB%93%9C%EB%8A%94%20%EB%B6%80%EC%84%9C%EC%A7%80%EC%A7%80%20%EC%95%8A%EB%8A%94%EB%8B%A4",
+    "https://namu.wiki/w/%ED%82%A4%EC%8B%9C%EB%B2%A0%20%EB%A1%9C%ED%95%9C",
+    "https://namu.wiki/w/%ED%9E%88%EA%B0%80%EC%8B%9C%EC%B9%B4%ED%83%80%20%ED%86%A0%EB%AA%A8%EC%BD%94",
+    "https://namu.wiki/w/%ED%9E%88%EA%B0%80%EC%8B%9C%EC%B9%B4%ED%83%80%20%EB%A3%8C%ED%97%A4%EC%9D%B4",
+    "https://namu.wiki/w/%EB%8B%88%EC%A7%80%EB%AC%B4%EB%9D%BC%20%EC%BC%80%EC%9D%B4%EC%B4%88",
+    "https://namu.wiki/w/%EC%98%A4%EC%BF%A0%EC%95%BC%EC%8A%A4%EC%9D%98%20%EC%95%84%EB%B2%84%EC%A7%80",
+    "https://namu.wiki/w/%EC%BD%94%EB%B0%94%EC%95%BC%EC%8B%9C%20%ED%83%80%EB%A7%88%EB%AF%B8",
+    "https://namu.wiki/w/%ED%95%98%EC%9E%90%EB%A7%88%EB%8B%A4%20%ED%86%A0%EC%8B%9C%EC%B9%B4%EC%A6%88",
+    "https://namu.wiki/w/%EC%95%BC%EB%A7%88%EA%B8%B0%EC%8B%9C%20%EC%9C%A0%EC%B9%B4%EC%BD%94",
+    "https://namu.wiki/w/%ED%86%A0%EB%8B%88%EC%98%A4%20%ED%8A%B8%EB%A3%A8%EC%82%AC%EB%A5%B4%EB%94%94",
+    "https://namu.wiki/w/%EC%8B%9C%EC%A6%88%EC%B9%B4%20%EC%A3%A0%EC%8A%A4%ED%83%80",
+    "https://namu.wiki/w/%EC%8A%A4%EA%B8%B0%EB%AA%A8%ED%86%A0%20%EB%A0%88%EC%9D%B4%EB%AF%B8",
+    "https://namu.wiki/w/%EC%96%80%EA%B5%AC%20%EC%8B%9C%EA%B2%8C%ED%82%A4%EC%9A%94",
+    "https://namu.wiki/w/%EC%B8%A0%EC%A7%80%20%EC%95%84%EC%95%BC",
+    "https://namu.wiki/w/%EC%B9%B4%EC%99%80%EC%A7%80%EB%A6%AC%20%EC%BD%94%EC%82%AC%EC%BF%A0",
+    "https://namu.wiki/w/%EC%B9%B4%EC%99%80%EC%A7%80%EB%A6%AC%20%EC%8B%9C%EB%85%B8%EB%B6%80",
+    "https://namu.wiki/w/%EC%B9%B4%EC%99%80%EC%A7%80%EB%A6%AC%20%ED%95%98%EC%95%BC%ED%86%A0",
+    "https://namu.wiki/w/%ED%9B%88%EA%B0%80%EB%AF%B8%20%EC%9C%A0%EC%95%BC",
+    "https://namu.wiki/w/%ED%82%A4%EB%85%B8%ED%86%A0%20%EB%A7%88%EC%82%AC%EC%A1%B0",
+    "https://namu.wiki/w/%ED%82%A4%EB%9D%BC%20%EC%9A%94%EC%8B%9C%EC%B9%B4%EA%B2%8C",
+    "https://namu.wiki/w/%ED%82%A4%EB%9D%BC%20%EC%9A%94%EC%8B%9C%ED%9E%88%EB%A1%9C",
+    "https://namu.wiki/w/%EC%B9%B4%ED%83%80%EA%B8%B0%EB%A6%AC%20%EC%95%88%EC%A5%AC%EB%A1%9C",
+    "https://namu.wiki/w/%EC%98%A4%ED%86%A0%EC%9D%B4%EC%8B%9C%20%EC%95%84%ED%82%A4%EB%9D%BC",
+    "https://namu.wiki/w/%EC%98%A4%EC%98%A4%EC%95%BC%EB%82%98%EA%B8%B0%20%EC%BC%84",
+    "https://namu.wiki/w/%EC%B9%B4%EB%84%A4%EB%8B%A4%EC%9D%B4%EC%B9%98%20%ED%86%A0%EC%9A%94%ED%9E%88%EB%A1%9C",
+    "https://namu.wiki/w/%EB%AF%B8%EC%95%BC%EB%AA%A8%ED%86%A0%20%ED%85%8C%EB%A3%A8%EB%85%B8%EC%8A%A4%EC%BC%80",
+    "https://namu.wiki/w/%EC%A5%90(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%88%84%20%EB%AF%B8%ED%82%A4%ED%83%80%EC%B9%B4%EC%A1%B0%20%EC%9D%80%EC%8B%9C",
+    "https://namu.wiki/w/%EC%9D%B4%EB%A6%84%20%EB%AA%A8%EB%A5%BC%20%EC%82%AC%EB%82%98%EC%9D%B4",
+    // 5부
+    "https://namu.wiki/w/%EC%A3%A0%EB%A5%B4%EB%85%B8%20%EC%A3%A0%EB%B0%94%EB%82%98",
+    "https://namu.wiki/w/%EB%B8%8C%EB%A3%A8%EB%85%B8%20%EB%B6%80%EC%B0%A8%EB%9D%BC%ED%8B%B0",
+    "https://namu.wiki/w/%EB%A0%88%EC%98%A4%EB%84%A4%20%EC%95%84%EB%B0%94%ED%82%A4%EC%98%A4",
+    "https://namu.wiki/w/%EA%B7%80%EB%8F%84%20%EB%AF%B8%EC%8A%A4%ED%83%80",
+    "https://namu.wiki/w/%EB%82%98%EB%9E%80%EC%B0%A8%20%EA%B8%B8%EA%B0%80",
+    "https://namu.wiki/w/%ED%8C%90%EB%82%98%EC%BD%94%ED%83%80%20%ED%91%B8%EA%B3%A0",
+    "https://namu.wiki/w/%ED%8A%B8%EB%A6%AC%EC%8B%9C%20%EC%9A%B0%EB%82%98",
+    "https://namu.wiki/w/%EC%9E%A5%20%ED%94%BC%EC%97%90%EB%A5%B4%20%ED%8F%B4%EB%82%98%EB%A0%88%ED%94%84/%ED%99%A9%EA%B8%88%EC%9D%98%20%EB%B0%94%EB%9E%8C",
+    "https://namu.wiki/w/%EC%BD%94%EC%BD%94%20%EC%9E%A0%EB%B3%B4",
+    "https://namu.wiki/w/%EB%94%94%EC%95%84%EB%B3%BC%EB%A1%9C",
+    "https://namu.wiki/w/%ED%8F%B4%ED%8F%AC",
+    "https://namu.wiki/w/%ED%8E%98%EB%A6%AC%EC%BD%9C%EB%A1%9C",
+    "https://namu.wiki/w/%EB%B9%84%EB%84%A4%EA%B1%B0%20%EB%8F%84%ED%94%BC%EC%98%A4",
+    "https://namu.wiki/w/%EC%8A%A4%EC%BF%A0%EC%95%8C%EB%A1%9C(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%ED%8B%B0%EC%B9%98%EC%95%84%EB%85%B8(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%B9%B4%EB%A5%B4%EB%84%A4",
+    "https://namu.wiki/w/%EC%B4%88%EC%BD%9C%EB%9D%BC%ED%83%80",
+    "https://namu.wiki/w/%EC%84%B8%EC%BD%94(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%A6%AC%EC%A1%B0%ED%86%A0%20%EB%84%A4%EB%A1%9C",
+    "https://namu.wiki/w/%ED%8F%AC%EB%A5%B4%EB%A7%88%EC%A1%B0",
+    "https://namu.wiki/w/%EC%9D%BC%EB%A3%A8%EC%A1%B0",
+    "https://namu.wiki/w/%ED%94%84%EB%A1%9C%EC%8A%88%ED%86%A0(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%ED%8E%98%EC%8B%9C",
+    "https://namu.wiki/w/%EB%A9%9C%EB%A1%9C%EB%84%A4",
+    "https://namu.wiki/w/%EA%B8%B0%EC%95%84%EC%B4%88",
+    "https://namu.wiki/w/%EC%86%8C%EB%A5%B4%EB%B2%A0%20%26%20%EC%A0%A4%EB%9D%BC%ED%86%A0",
+    "https://namu.wiki/w/%EB%A3%A8%EC%B9%B4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%A7%88%EB%A6%AC%EC%98%A4%20%EC%A3%BC%EC%BC%80%EB%A1%9C",
+    "https://namu.wiki/w/%EC%82%B4%EB%A0%88(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%9D%B4%EB%A6%84%20%EB%AA%A8%EB%A5%BC%20%EA%B0%B1",
+    "https://namu.wiki/w/%EB%8F%84%EB%82%98%ED%85%94%EB%9D%BC%20%EC%9A%B0%EB%82%98",
+    "https://namu.wiki/w/%EC%9D%B4%EB%A6%84%20%EB%AA%A8%EB%A5%BC%20%EA%B2%BD%EA%B4%80",
+    "https://namu.wiki/w/%EC%8A%A4%EC%BD%9C%EB%A6%AC%ED%94%BC",
+    // 6부
+    "https://namu.wiki/w/%EC%BF%A0%EC%A3%A0%20%EC%A3%A0%EB%A6%B0",
+    "https://namu.wiki/w/%EC%97%90%EB%A5%B4%EB%A9%94%EC%8A%A4%20%EC%BD%94%EC%8A%A4%ED%85%94%EB%A1%9C",
+    "https://namu.wiki/w/%ED%91%B8%20%ED%8C%8C%EC%9D%B4%ED%84%B0%EC%A6%88(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EA%B2%8C%EC%8A%A4(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EC%A1%B4%EA%B0%88%EB%A6%AC%20A",
+    "https://namu.wiki/w/%EC%84%A0%EB%8D%94%20%EB%A7%A5%ED%80%B8",
+    "https://namu.wiki/w/%EB%B0%80%EB%9D%BC%EC%88%80",
+    "https://namu.wiki/w/%EB%9E%AD%20%EB%9E%AD%EA%B8%80%EB%9F%AC",
+    "https://namu.wiki/w/%EC%8A%A4%ED%8F%AC%EC%B8%A0%20%EB%A7%A5%EC%8A%A4",
+    "https://namu.wiki/w/%EA%B5%AC%EC%B4%88",
+    "https://namu.wiki/w/%EC%BC%84%EC%A1%B0(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/D%26G",
+    "https://namu.wiki/w/%EC%97%94%EB%A6%AC%EC%BD%94%20%ED%91%B8%EC%B9%98",
+    "https://namu.wiki/w/%EC%9B%85%EA%B0%80%EB%A1%9C",
+    "https://namu.wiki/w/%EB%A6%AC%ED%82%A4%EC%97%98",
+    "https://namu.wiki/w/%EB%8F%84%EB%82%98%ED%85%94%EB%A1%9C%20%EB%B2%A0%EB%A5%B4%EC%82%AC%EC%8A%A4",
+    "https://namu.wiki/w/%EB%85%B9%EC%83%89%20%EC%95%84%EA%B8%B0",
+    "https://namu.wiki/w/%EC%97%A0%ED%8F%AC%EB%A6%AC%EC%98%A4%20%EC%95%84%EB%A5%B4%EB%8B%88%EB%87%A8",
+    "https://namu.wiki/w/%EB%82%98%EB%A5%B4%EC%8B%9C%EC%86%8C%20%EC%95%88%EB%82%98%EC%88%98%EC%9D%B4",
+    "https://namu.wiki/w/%EC%9B%A8%EB%8D%94%20%EB%A6%AC%ED%8F%AC%ED%8A%B8(%EC%A3%A0%EC%A3%A0%EC%9D%98%20%EA%B8%B0%EB%AC%98%ED%95%9C%20%EB%AA%A8%ED%97%98)",
+    "https://namu.wiki/w/%EB%B9%84%EB%B9%84%EC%95%84%EB%85%B8%20%EC%9B%A8%EC%8A%A4%ED%8A%B8%EC%9A%B0%EB%93%9C",
+    "https://namu.wiki/w/%EB%AE%A4%EC%B0%A8%20%EB%AE%AC%EB%9F%AC",
+    "https://namu.wiki/w/%EC%86%8C%EB%8B%88%20%EB%A6%AC%ED%82%AC",
+    "https://namu.wiki/w/%EB%A1%9C%EC%BD%94%20%EB%B0%94%20%EB%A1%9C%EC%BD%94",
+    "https://namu.wiki/w/%EB%A1%9C%EB%A9%94%EC%98%A4%20%EC%A7%80%EC%86%8C",
+    "https://namu.wiki/w/%EC%BF%A0%EC%A3%A0%20%EC%A3%A0%ED%83%80%EB%A1%9C/%EC%8A%A4%ED%86%A4%20%EC%98%A4%EC%85%98",
+    "https://namu.wiki/w/%EC%A3%A0%EB%A6%B0%EC%9D%98%20%EC%96%B4%EB%A8%B8%EB%8B%88",
+    "https://namu.wiki/w/%EA%B8%80%EB%A1%9C%EB%A6%AC%EC%95%84%20%EC%BD%94%EC%8A%A4%ED%85%94%EB%A1%9C",
+    "https://namu.wiki/w/%ED%8E%98%EB%A5%BC%EB%9D%BC%20%ED%91%B8%EC%B9%98"
 ];
-
-const pages = [...new Set(characters)];
-
-const randomPage =
-    pages[Math.floor(Math.random() * pages.length)];
-
-const url =
-    "https://namu.wiki/w/" +
-    randomPage.split("/").map(encodeURIComponent).join("/");
-
-setTimeout(() => {
-    location.replace(url);
-}, 2500);
-
-</script>
-</body>
-</html>
+const url = pages[Math.floor(Math.random() * pages.length)];
+setTimeout(() => location.replace(url), 2500);
+</script></body></html>
